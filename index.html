@@ -30,6 +30,7 @@ nav button[aria-current=true]{background:var(--acc);color:var(--on)}
 .chips button[aria-pressed=true]{border:3px solid var(--acc);padding:6px}.chips svg{width:74px;height:48px}
 #bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bar label{flex:1;min-width:130px}#bar button{width:auto;margin:0}
 ol li{margin-bottom:14px}
+@media (min-width:700px){main{max-width:820px}fieldset{padding:16px 20px}fieldset ol button,a.btn,#next,#reset,#own button{max-width:360px;margin-left:auto;margin-right:auto;display:block}}
 .row{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:0 16px;border-bottom:1px solid var(--line)}.row>div{min-width:0}.row .chips button{font-size:.95rem;padding:5px 8px}
 :root{--acc:#0b7285;--t1:#c2255c;--t2:#6741d9}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#66d9e8;--t1:#faa2c1;--t2:#b197fc}}
@@ -123,9 +124,9 @@ function drawTag(){const l1=$('t1').value,l2=$('t2').value,l3=$('t3').value,n=$(
  const line=(t,fn,z,x,y,max)=>{z*=Math.min(1,max/glyphs(t,fn,z).w);const g=glyphs(t,fn,z);return `<path d="${g.d}" transform="translate(${x-g.w/2} ${y+g.y})" fill="#8a5a34"/>`};
  const shape=rd?'<circle cx="100" cy="100" r="98"/>':'<rect x="2" y="2" width="196" height="196" rx="55"/>';
  const tag=(day,body,date,year,i)=>`<g transform="translate(${i*210} 0)"><clipPath id="tc${i}">${shape}</clipPath><g clip-path="url(#tc${i})"><image href="data:image/jpeg;base64,${WOOD}" width="775" height="200"/></g><g fill="none" stroke="#c4a67c" stroke-width="2">${shape}</g><g fill="#4a3a2c"><circle cx="100" cy="18" r="8"/><circle cx="100" cy="180" r="8"/></g>${line(day,f1,30,146,42,52)}${body}${$('t4md').checked?line(date,'Marcellus SC',22,$('t4y').checked?55:100,$('t4y').checked?162:157,60):''}${$('t4y').checked?line(year,'Marcellus SC',22,$('t4md').checked?146:100,$('t4md').checked?162:157,60):''}</g>`;
- const one=(k,i)=>{const h=PEOPLE.he[k];return tag(PEOPLE[l1][k].day,line(PEOPLE[l2][k][n],f(l2),32,100,92,170)+line(PEOPLE[l3][k].first+' '+(l3=='he'?'שווארץ':'Schwartz'),f(l3),19,100,130,172),h.date,h.year,i)};
+ const one=(k,i)=>{const h=PEOPLE.he[k];const nm=PEOPLE[l2][k][n],two=nm.includes(' ')&&glyphs(nm,f(l2),32).w>150,full=PEOPLE[l3][k].first+' '+(l3=='he'?'שווארץ':'Schwartz');return tag(PEOPLE[l1][k].day,(two?nm.split(' ').map((w,j)=>line(w,f(l2),27,100,72+j*29,160)).join(''):line(nm,f(l2),32,100,92,170))+line(full,f(l3),19,100,two?133:130,172),h.date,h.year,i)};
  const both=tag(PEOPLE[l1].w.day,line(PEOPLE[l2].v[n],f(l2),30,100,74,170)+line('&',f('en'),22,100,103,30)+line(PEOPLE[l2].a[n],f(l2),30,100,130,170),'6/13','1989',0);
- $('tagview').innerHTML=`<svg viewBox="0 0 620 200" role="img" aria-label="Sample anniversary and birthday tags" style="max-width:700px;margin:8px auto">${both+one('v',1)+one('a',2)}</svg>`}
+ $('tagview').innerHTML=`<svg viewBox="0 0 620 200" role="img" aria-label="Sample anniversary and birthday tags" style="max-width:430px;margin:6px auto 0">${both+one('v',1)+one('a',2)}</svg>`}
 function draw(){
  drawTag();
  if(!$('lh').checked&&!$('le').checked)$('lineF').value=/[א-ת]/.test($('line').value)?HE[0]:EN[0];
@@ -145,8 +146,11 @@ function draw(){
  let g=`<defs><linearGradient id="w" x2="1" y2=".3"><stop stop-color="#efdfc6"/><stop offset=".5" stop-color="#f6ebd8"/><stop offset="1" stop-color="#ead8bb"/></linearGradient><pattern id="burn" width="40" height="5" patternUnits="userSpaceOnUse"><rect width="40" height="5" fill="#8a5a34"/><path d="M0 1H28M15 3.500H40" stroke="#6c4225"/></pattern><clipPath id="cp"><path d="${path}"/></clipPath></defs><g clip-path="url(#cp)"><image href="data:image/jpeg;base64,${WOOD}" width="1240" height="320"/>`;
  g+='</g>';
  g+=`<path class="hl" d="${path}" fill="none" stroke="#c4a67c" stroke-width="2"/>`+preG;
- if(clk){g+='<circle cx="620" cy="118" r="100" fill="none" stroke="#8a5a34" stroke-width="3"/>';for(const [n,x,y] of [['12',620,42],['3',696,118],['6',620,194],['9',544,118]])g+=`<g transform="translate(${x} ${y})">${txt(n,'EB Garamond',34)}</g>`;
-  g+='<path class="hl" d="M620 118L586 80M620 118L648 182" stroke="#222" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="620" cy="118" r="12.5" fill="#4a3a2c"/>'}
+ if(clk){let c='<path d="M39.9-91.7A100 100 0 0 1 91.7-39.9L78-33.9Q38 0 78 33.9L91.7 39.9A100 100 0 0 1 39.9 91.7L33.9 78Q0 38-33.9 78L-39.9 91.7A100 100 0 0 1-91.7 39.9L-78 33.9Q-38 0-78-33.9L-91.7-39.9A100 100 0 0 1-39.9-91.7L-33.9-78Q0-38 33.9-78Z" fill="#e9d3ad" stroke="#8a5a34" stroke-width="2"/>';
+  for(let a=0;a<360;a+=90)c+=`<path transform="rotate(${a})" d="M-33.9-78A85 85 0 0 1 33.9-78" fill="none" stroke="#8a5a34" stroke-width="4"/>`;
+  for(const a of [30,60,120,150,210,240,300,330])c+=`<path transform="rotate(${a})" d="M0-70V-79" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>`;
+  for(const [n,x,y,z] of [['12',0,-82,50],['3',85,0,44],['6',0,85,44],['9',-85,0,44]]){const q=glyphs(n,'Tinos',z);c+=`<path d="${q.d}" transform="translate(${x-q.w/2} ${y+q.y})" fill="#f3e4c6" stroke="#6c4225" stroke-width="2"/>`}
+  g+=`<g class="hl" transform="translate(620 118) scale(1.04)">${c}</g><circle cx="620" cy="118" r="12.5" fill="#4a3a2c"/><path class="hl" d="M620 118L582 72M620 118L662 94M620 118L560 134" stroke="#222" stroke-width="4" stroke-linecap="round" fill="none"/>`}
  const mo=v('mo');if(mo)M[mo].split(' ').forEach((t,i)=>{const x=mo=='e'?60+i*101.8:1180-i*101.8;g+=`<g transform="translate(${x} 264)">${month(t,mo=='e')}</g><circle cx="${x}" cy="292" r="7" fill="#4a3a2c"/>`});
  const two=v('en')&&v('he'),W=[['he',two?78:108],['en',two?78:108],['line',36]];W.splice(pre=='Family'?2:0,0,['pre',48]);
  const rt=clk?88:Math.max(preBot,[...D].some(k=>k[0]=='C')&&['en','he','pre','line'].some(i=>v(i))?80:0);
@@ -209,7 +213,7 @@ const copyText=t=>navigator.clipboard&&navigator.clipboard.writeText(t).catch(()
 
 
 const STEPS=['Board','Words','Designs','Tags','Send'],fs=[...$('c').querySelectorAll('fieldset')];let step=0;
-function go(n){step=n;fs.forEach((f,i)=>f.hidden=i!=n);[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-current',i==n));$('next').hidden=n==4}
+function go(n){step=n;fs.forEach((f,i)=>f.hidden=i!=n);$('tagview').hidden=n!=3;document.querySelector('.stage').append($('tagview'));[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-current',i==n));$('next').hidden=n==4}
 STEPS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${t}`;b.onclick=()=>go(i);$('nav').append(b)});
 $('next').onclick=()=>{go(step+1);$('nav').scrollIntoView()};
 function chips(){$('cutrow').hidden=!$('pre').value;document.querySelectorAll('select.v').forEach(q=>{let d=q.nextElementSibling;if(!d||!d.classList.contains('chips')){d=document.createElement('div');d.className='chips';q.after(d)}
